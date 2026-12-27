@@ -5,7 +5,7 @@ const inputDir = process.env.MAKEFUN_INPUT_DIR?.trim() || "/input";
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR?.trim() || "/output";
 mkdirSync(outputDir, { recursive: true });
 
-// Matching closer for each opener byte; 0 for every other byte.
+// Byte scan: matching closer for each opener byte; 0 otherwise.
 const closerFor = new Uint8Array(128);
 closerFor[40] = 41; // ( -> )
 closerFor[91] = 93; // [ -> ]
@@ -19,6 +19,7 @@ for (const name of readdirSync(inputDir).sort()) {
   const stack: number[] = [];
   let bad = false;
 
+  // A line is balanced only if nothing mismatched and the stack emptied.
   const finishLine = () => {
     out.push(!bad && stack.length === 0 ? "true" : "false");
     stack.length = 0;
