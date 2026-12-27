@@ -11,7 +11,7 @@ closerFor[40] = 41; // ( -> )
 closerFor[91] = 93; // [ -> ]
 closerFor[123] = 125; // { -> }
 
-for (const name of readdirSync(inputDir)) {
+for (const name of readdirSync(inputDir).sort()) {
   if (!name.endsWith(".in")) continue;
   const data = readFileSync(join(inputDir, name));
   const out: string[] = [];
